@@ -1,0 +1,106 @@
+
+{
+  "PATH":
+    {"MAC":
+      { "raw": "/Volumes/ProjectData/SemanticForaging/raw_ieeg/",
+      "bids": "/Volumes/Projects/SemanticForaging/",
+      "code": "/Volumes/Projects/SemanticForaging/code/analysis/",
+      "ext": "/Volumes/Projects/SemanticForaging/code/external/",
+      "w2v":  "/Volumes/Projects/SemanticForaging/code/external/cc.it.300.vec.gz",
+      "ft":  "/Volumes/Projects/SemanticForaging/code/external/fieldtrip-20230829/",
+      "epo":  "/Volumes/Projects/SemanticForaging/derivatives/epo/",
+      "pre":  "/Volumes/Projects/SemanticForaging/derivatives/pre/",
+      "vec":  "/Volumes/Projects/SemanticForaging/derivatives/vec/",
+      "frq":  "/Volumes/Projects/SemanticForaging/derivatives/frq/",
+      "tfr":  "/Volumes/Projects/SemanticForaging/derivatives/tfr/",
+      "corr":  "/Volumes/Projects/SemanticForaging/derivatives/corr/",
+      "log":  "/Volumes/Projects/SemanticForaging/derivatives/log/",
+      "events": "/Volumes/Projects/SemanticForaging/derivatives/events/",
+      "fig":"/Volumes/Projects/SemanticForaging/derivatives/fig/",
+      "conn":"/Volumes/Projects/SemanticForaging/derivatives/conn/",
+      "lme": "/Volumes/Projects/SemanticForaging/derivatives/lme/",
+      "beh": "/Volumes/Projects/SemanticForaging/derivatives/beh/",
+      "pac": "/Volumes/Projects/SemanticForaging/derivatives/pac/",
+      "stats": "/Volumes/Projects/SemanticForaging/derivatives/stats/",
+      "rsa": "/Volumes/Projects/SemanticForaging/derivatives/rsa/",
+      "phase": "/Volumes/Projects/SemanticForaging/derivatives/phase/"
+    },
+    "SERVER":
+        {"raw": "/mnt/storage/tier2/ROBBOT/ProjectData/SemanticForaging/raw_ieeg/",
+          "bids": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/",
+          "code": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/code/analysis/",
+          "w2v":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/code/external/cc.it.300.vec.gz",
+          "ext": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/code/external/",
+          "ft":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/code/external/fieldtrip-20230829/",
+          "epo":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/epo/",
+          "pre":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/pre/",
+          "vec":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/vec/",
+          "frq":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/frq/",
+          "tfr":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/tfr/",
+          "corr":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/corr/",
+          "log":  "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/log/",
+          "events": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/events/",
+          "fig":"/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/fig/",
+          "conn":"/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/conn/",
+          "lme": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/lme/",
+          "beh": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/beh/",
+          "pac": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/pac/",
+          "stats": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/stats/",
+          "rsa": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/rsa/",
+          "phase": "/mnt/storage/tier2/ROBBOT-extra/Projects/SemanticForaging/derivatives/phase/"
+        }
+    },
+
+  "SEED": 427391028,
+
+  "EXP_INFO":
+    {
+    "sub_list" : ["sub-01", "sub-03", "sub-04", "sub-05", "sub-06", "sub-07", "sub-08",
+                  "sub-09", "sub-10", "sub-11", "sub-12", "sub-13", "sub-14", "sub-15",
+                  "sub-16", "sub-17", "sub-18", "sub-19", "sub-20", "sub-21"],
+    "to_exclude": ["sub-02"],
+    "conditions": ["foraging", "resting"],
+    "cond_id": {"foraging":  1, "resting":  2},
+    "categ_list" : ["animali", "citta", "professioni"],
+    "categ_id": {"animali":  1, "citta":  2, "professioni":  3},
+    "block_duration": {"foraging":  120, "resting": 60},
+    "blocks":  {"n_foraging": {"run1": 3, "run2": 6},
+                "n_resting": {"run1": 3, "run2": 3}},
+    "n_runs": 2
+    },
+
+  "PREPROCESSING":
+    {
+    "lpfilter": "yes",
+    "lpfreq": 150,
+    "bsfilter": "yes",
+    "bsfreq": [[49.5, 50.5], [99.5, 100.5]],
+    "reference": "bipolar",
+    "resamplefs": 500
+    },
+
+  "TRLS":
+    {
+    "tolerance":  1000,
+    "silence_threshold": 5,
+    "overlapThresh": 1.5
+    },
+
+  "TIMEFREQUENCY":
+    {
+    "method": "morlet",
+    "output": "pow",
+    "foilim": [3, 145],
+    "keeptrials": "yes",
+    "toi": "all",
+    "n_freq": 50,
+    "width": [3, 5]
+    },
+
+
+  "ROI":
+  {
+    "roi_list": ["Hip", "LTL", "precentral"]
+
+  }
+}

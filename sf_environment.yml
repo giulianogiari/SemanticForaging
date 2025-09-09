@@ -1,0 +1,23 @@
+name: ieeg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - mne=1.8.0
+  - mne-connectivity=0.7
+  - ca-certificates
+  - openssl
+  - gensim
+  - certifi
+  - tensorpac=0.6.5
+  - pymer4=0.8.2
+  - seaborn=0.13
+  - tensorpac=0.6.5
+  - scikit-learn=1.3.2
+  - gensim=4.3.2
+  - r-lme4
+  - pip:
+    - git+https://github.com/thelexiconlab/forager
+    - levenshtein==0.25.1
+    - wordfreq==3.1.1
+prefix: /Users/giulianogiari/miniforge3/envs/ieeg
