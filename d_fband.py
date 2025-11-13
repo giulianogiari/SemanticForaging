@@ -89,110 +89,27 @@ ANOVA_TYPE = 3
 define_plotting_style("paper")
 
 
+
 """
-Load data
+select frequency band and time window from tfr
 """
-df_fname = os.path.join(
-    PATH["tfr"],
-    f"data_{FOI}_{ROI}_{SPECTRAL_DATA}_{REMOVE_APERIODIC}_{CONTRAST_DATA}_{CONTRAST_TYPE}_{OUTPUT_FORMAT}.csv",
-)
-
-if os.path.exists(df_fname):
-    df = pd.read_csv(df_fname)
-else:
-    spctrm, _, times, freqs = compute_contrast(
-        contrast=CONTRAST_DATA,
-        event_id=EVENT_ID,
-        time_win=TIME_WIN,
-        category=CATEGORY,
-        PATH=PATH,
-        spectral_data=SPECTRAL_DATA,
-        output_format=OUTPUT_FORMAT,
-        roi=ROI,
-        repetition=REPETITION,
-        keeptrials=KEEPTRIALS,
-        avg_time=False,
-        subj_list=SUBJ_LIST,
-        reference=REFERENCE,
-        spectral_method=SPECTRAL_METHOD,
-        remove_aperiodic=REMOVE_APERIODIC,
-        contrast_type=CONTRAST_TYPE,
-    )
-
-    """
-    select frequency band and time window from tfr
-    """
-    cluster_kwargs = {
-        "foi": FOI,
-        "event_id": EVENT_ID,
-        "time_win": TIME_WIN,
-        "contrast_data": CONTRAST_DATA,
-        "overlap_thresh": OVERLAP_THRESH,
-        "spectral_method": SPECTRAL_METHOD,
-        "spectral_data": SPECTRAL_DATA,
-        "remove_aperiodic": REMOVE_APERIODIC,
-        "tfr_stat": "fdr",
-        "freqs": freqs,
-        "times": times,
-        "PATH": PATH,
-    }
-    time_inds, freq_inds = get_significant_tfr_points(
-        roi=ROI,
-        **cluster_kwargs,
-    )
-
-    """
-    Test frequency band power against baseline
-    Compute stats and plot
-    """
-    df = pd.DataFrame.from_dict(
-        {
-            SPECTRAL_DATA: np.nanmean(
-                spctrm.squeeze()[..., time_inds][:, freq_inds, :], axis=(1, 2)
-            ),
-            "subject": SUBJ_LIST,
-        }
-    )
-    df.reset_index(drop=True, inplace=True)
-    df.to_csv(
-        df_fname,
-        index=False,
-    )
-
-fig, ax = plt.subplots(1, 1, figsize=FIG_SIZE)
-ax = plot_bar(df, None, SPECTRAL_DATA, ax, palette=["#63686E"])
-ax.set_ylabel(
-    f"Baseline-corrected power ({'dB' if CONTRAST_TYPE == 'subtraction' else 'z-score'})"
-)
-# ttest between the two time windows
-test_results = stats.ttest_1samp(df[SPECTRAL_DATA], 0, alternative="two-sided")
-ax = significance_bar(
-    test_results.statistic,
-    test_results.pvalue,
-    [-0.2, 0.2],
-    [np.max(df[SPECTRAL_DATA]) * 1.1] * 2,
-    ax,
-    lw=1,
-    plot_asterisk=True,
-)
-fig.tight_layout()
-# Set the figure's background transparency
-fig.savefig(
-    os.path.join(
-        PATH["fig"],
-        f"{FOI}_{ROI}_{SPECTRAL_DATA}_{REMOVE_APERIODIC}_{CONTRAST_DATA}_{CONTRAST_TYPE}_{OUTPUT_FORMAT}.{FIG_FORMAT}",
-    ),
-    transparent=True,
-)
-# save
-save_test_results(
-    df[SPECTRAL_DATA].mean(),
-    df[SPECTRAL_DATA].std(),
-    test_results,
-    os.path.join(
-        PATH["tfr"],
-        f"ttest_{FOI}_{ROI}_{SPECTRAL_DATA}_{REMOVE_APERIODIC}_{CONTRAST_DATA}_{CONTRAST_TYPE}_{OUTPUT_FORMAT}.csv",
-    ),
+cluster_kwargs = {
+    "foi": FOI,
+    "event_id": EVENT_ID,
+    "time_win": TIME_WIN,
+    "contrast_data": CONTRAST_DATA,
+    "overlap_thresh": OVERLAP_THRESH,
+    "spectral_method": SPECTRAL_METHOD,
+    "spectral_data": SPECTRAL_DATA,
+    "remove_aperiodic": REMOVE_APERIODIC,
+    "tfr_stat": "fdr",
+    "freqs": freqs,
+    "times": times,
+    "PATH": PATH,
+}
+time_inds, freq_inds = get_significant_tfr_points(
+    roi=ROI,
+    **cluster_kwargs,
 )
 
 """
